@@ -1,5 +1,11 @@
 # MinePet
 
+[![tests](https://github.com/Keremcm/minepet/actions/workflows/tests.yml/badge.svg)](https://github.com/Keremcm/minepet/actions/workflows/tests.yml)
+[![windows build](https://github.com/Keremcm/minepet/actions/workflows/windows.yml/badge.svg)](https://github.com/Keremcm/minepet/actions/workflows/windows.yml)
+[![latest release](https://img.shields.io/github/v/release/Keremcm/minepet)](https://github.com/Keremcm/minepet/releases/latest)
+[![python](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 A desktop pet rendered live from **any Minecraft skin**. Drop in your own `64x64` skin PNG and it walks
 around your screen, sits, mines, chops, swings a sword, stacks an angry dirt pillar, climbs the edge of
 the screen, and pulls off a water-bucket clutch when you throw it from a height.
