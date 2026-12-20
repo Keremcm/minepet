@@ -1,0 +1,43 @@
+name: windows-build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyinstaller PyQt6 pytest
+
+      - name: Tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest -q
+
+      - name: Make the icon from the default skin's face
+        run: python -c "from PyQt6.QtGui import QGuiApplication, QImage; import sys; a=QGuiApplication(sys.argv[:1]); QImage('minepet/assets/skins/default.png').copy(8,8,8,8).scaled(256,256).save('icon.ico')"
+
+      - name: Build exe
+        run: >
+          pyinstaller --noconfirm --windowed --name MinePet --icon icon.ico
+          --add-data "minepet/assets;minepet/assets"
+          main.py
+
+      - name: Zip the build
+        run: Compress-Archive -Path dist/MinePet -DestinationPath MinePet-windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MinePet-windows
+          path: MinePet-windows.zip

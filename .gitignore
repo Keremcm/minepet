@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.winvenv/
+build/
+dist/
+*.spec
+*.egg-info/
+.pytest_cache/
+icon.ico
+*.zip

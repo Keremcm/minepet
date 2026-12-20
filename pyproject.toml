@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minepet"
+version = "1.0.0"
+description = "A desktop pet rendered from any Minecraft skin"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = ["PyQt6>=6.5"]
+keywords = ["desktop-pet", "minecraft", "skin", "pyqt6", "shimeji"]
+classifiers = [
+  "Environment :: X11 Applications :: Qt",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Desktop Environment",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+minepet = "minepet.app:main"
+
+[tool.setuptools]
+packages = ["minepet"]
+
+[tool.setuptools.package-data]
+minepet = ["assets/*.png", "assets/skins/*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

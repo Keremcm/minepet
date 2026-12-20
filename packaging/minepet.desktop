@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=MinePet
+Comment=Desktop pet
+Exec=minepet
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

@@ -1,0 +1,2 @@
+PyQt6>=6.5
+# dev extras (tests): pip install -e ".[dev]"
