@@ -125,9 +125,11 @@ If the service starts but no window appears, the user session is missing the dis
 systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_SESSION_TYPE
 ```
 
-**Windows:** run `packaging\windows\build.bat` on a Windows machine for
-`dist\MinePet\MinePet.exe`, or let the `windows-build` GitHub Action build and upload it. No macOS
-packaging; the code paths are there but untested.
+**Windows:** download `MinePet-windows.zip` from the
+[latest release](../../releases/latest), unzip it anywhere and run `MinePet.exe` -- no Python needed.
+To build it yourself, run `packaging\windows\build.bat` on a Windows machine for
+`dist\MinePet\MinePet.exe`. The `windows-build` workflow does the same in CI and attaches the zip to
+every `v*` tag. No macOS packaging; the code paths are there but untested.
 
 ## Development
 
